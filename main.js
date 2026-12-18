@@ -1,5 +1,5 @@
 /* Blastcraft Limited - Timaru
-   Site script: intro, hero rotation, nav, reveal, gmail compose links */
+   Site script: intro, hero rotation, nav, reveal */
 (function () {
   'use strict';
 
@@ -8,15 +8,6 @@
   /* ---------- Hero reveal on load ---------- */
   window.addEventListener('DOMContentLoaded', function () { revealNow(); });
 
-  /* ---------- Gmail compose links (address built in JS, never in HTML) ---------- */
-  Array.prototype.forEach.call(document.querySelectorAll('a[data-gmail]'), function (a) {
-    var to = a.getAttribute('data-user') + '@' + a.getAttribute('data-domain');
-    a.href = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(to) +
-             '&su=' + (a.getAttribute('data-su') || '') +
-             '&body=' + (a.getAttribute('data-body') || '');
-    a.target = '_blank';
-    a.rel = 'noopener';
-  });
 
   /* ---------- Nav: sticky state + mobile menu ---------- */
   var nav = document.getElementById('nav');
